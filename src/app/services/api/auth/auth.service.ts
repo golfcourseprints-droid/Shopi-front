@@ -21,6 +21,9 @@ export class AuthService {
         ...httpHeaders,
       });
       const response = await lastValueFrom(result);
+      if (response.token) {
+        localStorage.setItem('token', response.token);
+      }
       return response;
     } catch (err: any) {
       return { error: err };
